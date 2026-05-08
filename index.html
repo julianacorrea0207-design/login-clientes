@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel de Cliente</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial, sans-serif;
+    background:#0f172a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+}
+
+.container{
+    width:350px;
+    background:#1e293b;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+#panel{
+    margin-top:25px;
+    background:#0f172a;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+}
+
+.saldo{
+    font-size:28px;
+    font-weight:bold;
+    margin-top:10px;
+    color:#4ade80;
+}
+
+.mensaje{
+    margin-top:15px;
+    background:#2563eb;
+    padding:12px;
+    border-radius:10px;
+    font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Ingreso Clientes</h1>
+
+    <input type="text" id="usuario" placeholder="Usuario">
+
+    <input type="password" id="password" placeholder="Contraseña">
+
+    <button onclick="login()">Ingresar</button>
+
+    <div id="panel"></div>
+
+</div>
+
+<script>
+
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwMfpxRg-8r2G8nHQWyry0Z5OA5oVG1Y8hfCxIGHn8uAq4jug3GdVcSi80sYNW1Mns4/exec";
+
+function login(){
+
+    const usuario = document.getElementById("usuario").value;
+    const password = document.getElementById("password").value;
+
+    fetch(SCRIPT_URL,{
+        method:"POST",
+        body:JSON.stringify({
+            usuario:usuario,
+            password:password
+        })
+    })
+
+    .then(res => res.json())
+
+    .then(data => {
+
+        if(data.success){
+
+            document.getElementById("panel").innerHTML = `
+            
+            <h2>Bienvenido ${data.nombre}</h2>
+
+            <p>Su saldo disponible es de:</p>
+
+            <div class="saldo">
+                $${Number(data.saldo).toLocaleString('es-MX')} MXN
+            </div>
+
+            <div class="mensaje">
+                ${data.mensaje}
+            </div>
+
+            `;
+
+        }else{
+
+            alert("Usuario o contraseña incorrectos");
+
+        }
+
+    })
+
+    .catch(error => {
+
+        alert("Error de conexión");
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
